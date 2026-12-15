@@ -1,0 +1,524 @@
+<!doctype html>
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║         HASEEB RAJPUT — PORTFOLIO WEBSITE                ║
+  ║         Theme  : Teal &amp; Cream Ink-Wash                        ║
+  ║         Stack  : HTML5 · Vanilla CSS · Vanilla JS        ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Haseeb Rajput | Frontend Developer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+
+  <body>
+    <!-- ── Custom ring cursor ── -->
+    <div id="cursor"></div>
+    <div id="cursor-trail"></div>
+
+    <!-- ══════════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════════ -->
+    <nav id="mainNav">
+      <a href="#hero" class="nav-logo">HR<span>.</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-socials">
+        <a
+          href="https://www.linkedin.com/in/haseeb-rajput-096b8b277/"
+          target="_blank"
+          ><i class="fa-brands fa-linkedin"></i
+        ></a>
+        <a href="https://github.com/HASEEB-RB" target="_blank"
+          ><i class="fa-brands fa-github"></i
+        ></a>
+      </div>
+
+      <!-- Hamburger — only visible on mobile via CSS -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile slide-down drawer -->
+    <div class="nav-drawer" id="navDrawer">
+      <ul>
+        <li><a href="#about" class="drawer-link">About</a></li>
+        <li><a href="#skills" class="drawer-link">Skills</a></li>
+        <li><a href="#projects" class="drawer-link">Projects</a></li>
+        <li><a href="#experience" class="drawer-link">Experience</a></li>
+        <li><a href="#education" class="drawer-link">Education</a></li>
+        <li><a href="#contact" class="drawer-link">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       HERO
+       data-text on .hero-name powers the glitch
+  ══════════════════════════════════════════ -->
+    <section id="hero">
+      <!-- torn cream paper with mustard edge -->
+      <div class="hero-paper" aria-hidden="true">
+        <svg viewBox="0 0 1440 700" preserveAspectRatio="none">
+          <path id="paperShape" fill="#f6ecc4" d=""/>
+          <path id="paperEdge" fill="none" stroke="#cdb92b" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke" d=""/>
+        </svg>
+      </div>
+
+      <!-- ink-wash scene: blossom tree, temple, monk -->
+      <svg class="hero-scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <!-- ground -->
+        <path d="M0,300 L1180,300 L1440,296 L1440,420 L0,420 Z" fill="#f1e6bd"/>
+        <g id="dapples" fill="#2d5559"></g>
+        <!-- temple -->
+        <g fill="#183539">
+          <path d="M1130,182 Q1190,180 1215,150 L1440,150 L1440,196 Q1300,190 1130,182 Z"/>
+          <path d="M1260,140 Q1310,138 1330,106 L1440,106 L1440,146 Z"/>
+          <rect x="1225" y="190" width="215" height="110"/>
+        </g>
+        <g stroke="#2d5559" stroke-width="3" opacity=".7">
+          <line x1="1262" y1="196" x2="1262" y2="298"/><line x1="1318" y1="196" x2="1318" y2="298"/>
+          <line x1="1374" y1="196" x2="1374" y2="298"/>
+        </g>
+        <!-- steps -->
+        <path d="M1090,300 L1100,292 L1150,292 L1160,284 L1225,284 L1225,300 Z" fill="#cfd6bf"/>
+        <path d="M1090,300 L1225,300 L1225,306 L1085,306 Z" fill="#183539" opacity=".5"/>
+        <!-- tree trunk + branches -->
+        <g fill="none" stroke="#183539" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M860,302 C880,270 830,250 800,232 C770,214 730,222 690,200" stroke-width="26"/>
+          <path d="M800,236 C770,200 720,190 640,196" stroke-width="12"/>
+          <path d="M760,222 C790,180 850,150 900,150" stroke-width="10"/>
+          <path d="M700,206 C660,170 600,160 560,170" stroke-width="7"/>
+          <path d="M840,160 C860,130 900,115 930,118" stroke-width="5"/>
+        </g>
+        <!-- blossom canopy (generated) -->
+        <g id="canopy" fill="#e9eddc"></g>
+        <!-- monk -->
+        <g>
+          <rect x="1000" y="262" width="10" height="30" rx="3" fill="#8b2a22"/>
+          <circle cx="1005" cy="258" r="5" fill="#183539"/>
+        </g>
+      </svg>
+
+      <div class="hero-badge">Available for Frontend Roles</div>
+
+      <!--
+      data-text="Haseeb Rajput" is used by CSS ::before and ::after
+      to clone the text for the glitch color-shift effect
+    -->
+      <h1 class="hero-name" data-text="Haseeb Rajput">
+        Haseeb <span class="last">Rajput</span>
+      </h1>
+
+      <p class="hero-role">
+        <span class="typed-wrap">
+          <span id="typed-text"></span><span class="cursor-blink"></span>
+        </span>
+      </p>
+
+      <p class="hero-tagline">
+        I build <span>responsive, user-centric</span> web interfaces that make a
+        first impression worth remembering — clean code meets
+        <span>real business impact</span>.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Let's Talk</a>
+      </div>
+
+      <div class="hero-scroll">
+        Scroll
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+       ABOUT
+  ══════════════════════════════════════════ -->
+    <section id="about">
+      <div class="sec-header reveal">
+        <span class="sec-num">01.</span>
+        <h2 class="sec-title">About <span>Me</span></h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a <span>Frontend Developer</span> and BBIT student based in
+            Sialkot, Pakistan. I care deeply about building web experiences that
+            are not just functional — but genuinely enjoyable to use.
+          </p>
+          <p>
+            What makes me different is my background in
+            <span>R&amp;D management</span>. Most junior developers only see the
+            code side. I also understand deadlines, stakeholder communication,
+            and why business goals matter as much as technical ones.
+          </p>
+          <p>
+            I recently
+            <span>passed a technical assessment for WPBrigade</span> —
+            delivering a pixel-accurate, responsive interface from mockups on
+            deadline. Clean code, no excuses.
+          </p>
+          <div class="about-code">
+            <span class="cm">// Who am I?</span><br />
+            <span class="kw">const</span> haseeb = {<br />
+            &nbsp;&nbsp;role:
+            <span class="str">"Frontend Developer"</span>,<br />
+            &nbsp;&nbsp;location:
+            <span class="str">"Sialkot, Pakistan"</span>,<br />
+            &nbsp;&nbsp;available: <span class="kw">true</span>,<br />
+            &nbsp;&nbsp;<span class="fn">solves</span>: [<span class="str"
+              >"UI bugs"</span
+            >, <span class="str">"deadlines"</span>,
+            <span class="str">"real problems"</span>]<br />
+            };
+          </div>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <div class="stat-num">1+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Frontend Skills</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Certifications</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">On-Time Delivery</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+       SKILLS
+  ══════════════════════════════════════════ -->
+    <section id="skills">
+      <div class="sec-header reveal">
+        <span class="sec-num">02.</span>
+        <h2 class="sec-title">My <span>Skills</span></h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>// Frontend</h3>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>HTML5</span><span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-w="90"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>CSS3</span><span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-w="85"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>JavaScript (ES6+)</span><span class="skill-pct">78%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-w="78"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>Responsive Design</span><span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-w="88"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>// Languages &amp; Tools</h3>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>C++</span><span class="skill-pct">70%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-w="70"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>UI / UX Principles</span><span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-w="80"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>API Integration (Basic)</span
+              ><span class="skill-pct">60%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-w="60"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>// Soft Skills</h3>
+          <div class="skill-tags">
+            <span class="tag">Stakeholder Coordination</span>
+            <span class="tag">Problem Solving</span>
+            <span class="tag">Leadership</span>
+            <span class="tag">Business Operations</span>
+            <span class="tag">Time Management</span>
+            <span class="tag">Team Collaboration</span>
+            <span class="tag">Attention to Detail</span>
+            <span class="tag">Communication</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+       PROJECTS
+  ══════════════════════════════════════════ -->
+    <section id="projects">
+      <div class="sec-header reveal">
+        <span class="sec-num">03.</span>
+        <h2 class="sec-title">My <span>Work</span></h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="reveal">
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon">🖥️</div>
+            <span class="project-badge">Completed ✓</span>
+          </div>
+          <div class="project-title">Frontend Developer Assessment</div>
+          <div class="project-company">// WPBrigade · April 2026</div>
+          <p class="project-desc">
+            A high-stakes technical internship assessment — converting design
+            mockups into a fully responsive web interface under a real deadline.
+            Evaluated on code quality, pixel accuracy, and adherence to modern
+            best practices.
+          </p>
+          <ul class="project-list">
+            <li>
+              Delivered a responsive interface on schedule — passed the
+              assessment successfully
+            </li>
+            <li>
+              Wrote clean, maintainable code following modern frontend standards
+            </li>
+            <li>
+              Translated design mockups into accurate, functional web components
+            </li>
+            <li>
+              Demonstrated ability to work independently under production-level
+              pressure
+            </li>
+            <li>
+              <a target="_blank" rel="noopener noreferrer"  href="https://haseeb-rb.github.io/Test-WPBRIGADE/">Click here to see the Project</a>
+            </li>
+          </ul>
+          <div style="margin-top: 1.4rem" class="skill-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive Design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+       EXPERIENCE
+  ══════════════════════════════════════════ -->
+    <section id="experience">
+      <div class="sec-header reveal">
+        <span class="sec-num">04.</span>
+        <h2 class="sec-title">Experience</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">April 2026</div>
+          <div class="timeline-role">Frontend Developer Assessment</div>
+          <div class="timeline-company">WPBrigade · Sialkot</div>
+          <ul class="timeline-desc">
+            <li>
+              Passed technical internship assessment delivering responsive
+              interface on schedule
+            </li>
+            <li>
+              Implemented clean, maintainable code following modern frontend
+              best practices
+            </li>
+            <li>
+              Translated design mockups into functional components with
+              pixel-level attention
+            </li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2024</div>
+          <div class="timeline-role">Asst. R&amp;D Manager</div>
+          <div class="timeline-company">Pilot Sewing Corporation · Sialkot</div>
+          <ul class="timeline-desc">
+            <li>
+              Managed end-to-end production workflows — sampling, cutting,
+              stitching issuance
+            </li>
+            <li>
+              Acted as key liaison between departments ensuring quality and
+              timelines
+            </li>
+            <li>
+              Managed weekly billing and financial documentation in Accounts
+              department
+            </li>
+            <li>
+              Built organizational and communication skills directly applicable
+              to dev teams
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+       EDUCATION
+  ══════════════════════════════════════════ -->
+    <section id="education">
+      <div class="sec-header reveal">
+        <span class="sec-num">05.</span>
+        <h2 class="sec-title">Education &amp; <span>Certs</span></h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="edu-grid reveal">
+        <div class="edu-card">
+          <div class="edu-icon">🎓</div>
+          <div class="edu-title">Bachelor of Business &amp; IT (BBIT)</div>
+          <div class="edu-place">Virtual University of Pakistan</div>
+          <div class="edu-year">Ongoing</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">📜</div>
+          <div class="edu-title">Diploma in Commerce (D.com)</div>
+          <div class="edu-place">
+            Punjab Board of Technical Education, Lahore
+          </div>
+          <div class="edu-year">2020</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">⚡</div>
+          <div class="edu-title">JavaScript Essentials 1</div>
+          <div class="edu-place">Cisco Networking Academy</div>
+          <div class="edu-year">2025</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">💻</div>
+          <div class="edu-title">C++ Essentials 1</div>
+          <div class="edu-place">Cisco Networking Academy</div>
+          <div class="edu-year">2025</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+       CONTACT
+  ══════════════════════════════════════════ -->
+    <section id="contact">
+      <div class="sec-header reveal">
+        <span class="sec-num">06.</span>
+        <h2 class="sec-title">Get In <span>Touch</span></h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="contact-wrapper">
+        <div class="reveal">
+          <div class="contact-text">
+            <h3>Let's Work Together</h3>
+            <p>
+              Open to frontend developer roles and internship opportunities. If
+              you have a project or an opening — I'd love to hear about it.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:haseebrajpootb@gmail.com" class="contact-link">
+              <span class="icon">✉️</span> haseebrajpootb@gmail.com
+            </a>
+            <a href="tel:+923159703036" class="contact-link">
+              <span class="icon">📱</span> +92 315 9703036
+            </a>
+            <a href="#" class="contact-link">
+              <span class="icon">📍</span> Sialkot, Punjab, Pakistan
+            </a>
+          </div>
+        </div>
+        <form
+          class="contact-form reveal"
+          id="contactForm"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+        >
+          <input
+            type="hidden"
+            name="access_key"
+            value="bd2f5dc9-73c8-4334-a842-ce6da7232b44"
+          />
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <input type="text" name="subject" placeholder="Subject" required />
+          <textarea
+            name="message"
+            placeholder="Your Message..."
+            required
+          ></textarea>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Send Message →
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="footer-name">Haseeb Rajput</p>
+      <p>Crafted with <span>HTML5 · CSS3 · Vanilla JS</span></p>
+      <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
